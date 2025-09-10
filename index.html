@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Image Studio</title>
+    <link rel="stylesheet" href="index.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  <script type="importmap">
+{
+  "imports": {
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.19.0"
+  }
+}
+</script>
+</head>
+  <body>
+    <main id="app">
+      <header>
+        <h1>AI Image Studio</h1>
+        <p>Generate new images or edit your own with AI.</p>
+      </header>
+
+      <section class="controls-section">
+        <div class="model-selector-container">
+          <label for="model-selector">Mode:</label>
+          <select id="model-selector">
+            <option value="imagen-4.0-generate-001" selected>
+              Image Generation (Imagen 4)
+            </option>
+             <option value="imagen-4.0-generate-001">
+              Image Generation (Imagen 3)
+            </option>
+             <option value="imagen-4.0-generate-001">
+              Image Generation (Imagen 2)
+            </option>
+            <option value="gemini-2.5-flash-image-preview">
+              Image Editing (Nano Banana)
+            </option>
+          </select>
+        </div>
+
+        <div class="prompt-input-container">
+          <textarea
+            id="prompt-input"
+            rows="3"
+            placeholder="A majestic lion wearing a crown, cinematic lighting..."
+            aria-label="Image generation prompt"
+          ></textarea>
+        </div>
+
+        <div id="upload-section" class="hidden">
+          <input
+            type="file"
+            id="image-upload-input"
+            accept="image/*"
+            class="hidden"
+          />
+          <label for="image-upload-input" id="image-upload-label"
+            >Upload Image to Edit</label
+          >
+        </div>
+
+        <button id="generate-button" aria-label="Generate image">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="generate-icon"
+          >
+            <path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.59a2 2 0 0 1-2.83-2.83l8.49-8.48" />
+          </svg>
+          <span id="generate-button-text">Generate</span>
+        </button>
+      </section>
+
+      <section id="result-section" aria-live="polite">
+        <div id="image-container" class="placeholder">
+          <div id="placeholder-content" class="placeholder-content">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="48"
+              height="48"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <p id="placeholder-text">Your generated image will appear here</p>
+          </div>
+          <div id="loader" class="loader-hidden">
+            <div class="spinner"></div>
+            <p>Processing, please wait...</p>
+          </div>
+        </div>
+        <p id="error-message" class="error-hidden"></p>
+      </section>
+    </main>
+
+    <div id="modal" class="modal-hidden" role="dialog" aria-modal="true">
+      <div class="modal-overlay"></div>
+      <div class="modal-content">
+        <button id="modal-close" aria-label="Close image view">
+          &times;
+        </button>
+        <img id="modal-image" src="" alt="Generated image closeup" />
+        <a id="download-button" href="#" download="generated-image.jpg"
+          >Download Image</a
+        >
+      </div>
+    </div>
+    <script type="module" src="index.tsx"></script>
+  </body>
+</html>

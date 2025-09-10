@@ -1,0 +1,5 @@
+{
+  "name": "AI Image Studio",
+  "description": "An application to generate new images or edit existing ones using AI models like Imagen 4 and Nano Banana.",
+  "requestFramePermissions": []
+}
